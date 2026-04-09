@@ -17,21 +17,7 @@ service CatalogService @(path: 'CatalogService',
     entity StatusCode as projection on master.StatusCode;
     entity PurchaseOrderSet @(odata.draft.enabled: true,
                               Common.DefaultValuesFunction: 'getSanaValues' ) as projection on transaction.purchaseorder{
-        *,
-        case OVERALL_STATUS
-            when 'P' then 'Pending'
-            when 'N' then 'New'
-            when 'A' then 'Approved'
-            when 'X' then 'Rejected'
-            when 'D' then 'Delivered'
-            else 'Unknown' end as OverallStatus : String(15),
-        case OVERALL_STATUS
-            when 'P' then 2
-            when 'N' then 2
-            when 'A' then 3
-            when 'X' then 1
-            when 'D' then 3
-            else 3 end as IconColor: Integer
+        *
     }
     actions{
         //instance bound action hence i am entitled to get PO primary key as input automatically
